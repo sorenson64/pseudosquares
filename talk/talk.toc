@@ -1,0 +1,9 @@
+\beamer@endinputifotherversion {3.01pt}
+\beamer@sectionintoc {1}{Definitions \&\ Background}{3}{0}{1}
+\beamer@sectionintoc {2}{Computational Results}{8}{0}{2}
+\beamer@sectionintoc {3}{Distribution of Pseudo-powers}{10}{0}{3}
+\beamer@sectionintoc {4}{Algorithm Outline}{12}{0}{4}
+\beamer@subsectionintoc {4}{1}{Doubly-Focused Enumeration}{13}{0}{4}
+\beamer@subsectionintoc {4}{2}{Parallelization}{16}{0}{4}
+\beamer@subsectionintoc {4}{3}{Wheel Datastructure}{17}{0}{4}
+\beamer@sectionintoc {5}{Future Work \&\ Acknowledgements}{20}{0}{5}

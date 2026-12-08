@@ -1,0 +1,346 @@
+\documentclass{beamer}
+\usepackage{graphicx}
+\mode<presentation>
+
+%\usetheme{Szeged}
+\usetheme{Copenhagen}
+%\usecolortheme{beetle}
+\usecolortheme{whale}
+
+\title[Finding Pseudopowers]{
+Sieving for pseudosquares and pseudocubes in parallel 
+  using doubly-focused enumeration and wheel datastructures}
+
+\author[Jon Sorenson]{Jon Sorenson \\ \texttt{sorenson@butler.edu}
+  \\ \texttt{http://www.butler.edu/$\sim$sorenson}
+}
+\institute{Computer Science \&\ Software Engineering \\ Butler University \\
+  Indianapolis, Indiana USA}
+
+\date[ANTS IX]{ANTS IX @ Nancy, France, July 2010}
+
+\begin{document}
+%\bibliographystyle{plain}
+\newcommand{\pss}{L_{p,2}}
+\newcommand{\psc}{L_{p,3}}
+\newcommand{\pssn}{L_{p_n,2}}
+\newcommand{\pscn}{L_{q_n,3}}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Definitions \&\ Background}
+\begin{frame}
+\frametitle{Pseudosquares}
+%\uncover<2->{
+\begin{center}
+\includegraphics[scale=0.75]{square-donuts.jpg}
+\end{center}
+%}
+\end{frame}
+
+\begin{frame}
+\frametitle{Pseudosquares}
+
+Let $(x/y)$ denote the Legendre symbol. \\
+For an odd prime $p$, let \alert{$\pss$}, 
+the \alert{pseudosquare} for $p$, be the
+smallest positive integer such that
+\begin{enumerate}
+  \item $\pss \equiv 1 \pmod 8$,
+  \item $(\pss / q)=1$ for every odd prime $q\le p$, and
+  \item $\pss$ is not a perfect square.
+\end{enumerate}
+
+Finding pseudosquares is motivated by the \alert{pseudosquares primality
+  test}.
+
+\end{frame}
+\begin{frame}
+\frametitle{Pseudosquares Prime Test \\ (Lukes, Patterson, Williams 1996)}
+
+Let $n$, $s$ be positive integers.  If
+\begin{itemize}
+\item All prime divisors of $n$ exceed $s$,
+\item $n/s < \pss$ for some prime $p$,
+\item $p_i^{(n-1)/2} \equiv \pm 1 \pmod n$ for all primes $p_i\le p$, and
+\item $2^{(n-1)/2} \equiv -1 \pmod n$ when $n\equiv 5 \pmod 8$, or
+      $p_i^{(n-1)/2}\equiv -1 \pmod n$ for some prime $p_i\le p$ when
+        $n\equiv 1\pmod 8$,
+\end{itemize}
+then $n$ is prime or a prime power.
+
+\smallskip
+
+This combines nicely with trial division up to $s$ or, even better,
+sieving by primes up to $s$ over an interval.
+\end{frame}
+
+\begin{frame}
+\frametitle{Pseudocubes}
+%\uncover<2->{
+\begin{center}
+\includegraphics[scale=0.5]{square-watermelon.jpg}
+\end{center}
+%}
+\end{frame}
+\begin{frame}
+\frametitle{Pseudocubes}
+
+For an odd prime $p$, 
+let \alert{$\psc$}, the \alert{pseudocube} for $p$, be the
+smallest positive integer such that
+\begin{enumerate}
+  \item $\psc \equiv \pm 1 \pmod 9$,
+  \item $\psc^{(q-1)/3} \equiv1 \pmod q$ 
+      for every prime $q\le p$, $q\equiv 1\pmod 3$, 
+  \item $\gcd(\psc,q)=1$ for every prime $q\le p$, and
+  \item $\psc$ is not a perfect cube.
+\end{enumerate}
+\begin{itemize}
+\item There is a \alert{pseudocube primality test} \\
+(Berrizbeitia, M\"uller, Williams 2004).
+
+\item See also the next talk.
+\end{itemize}
+
+\end{frame}
+
+\section{Computational Results}
+\begin{frame}
+  \frametitle{Computational Results: New Pseudosquares}
+
+\begin{block}{New Pseudosquares}
+\begin{tabular}{|ccc|crc|}
+\hline
+&$p$&& & $\pss$& \\ \hline\hline
+&367&&& 36553 34429 47705 74600 46489& \\
+&373&&& 42350 25223 08059 75035 19329& \\
+&379&&& $> 10^{25}$& \\
+\hline
+\end{tabular}
+\end{block}
+\begin{itemize}
+  \item Previous bound was
+    $L_{367,2} > 120120 \times 2^{64} \approx 2.216 \times 10^{24}$
+    by Wooding \&\ Williams, 2006.
+  \item $L_{367,2}$ and $L_{373,2}$ were found in 2008 using 3 months
+    (wall time) on Butler's \textit{Big Dawg} cluster supercomputer.
+  \item Extending the computation to $10^{25}$ took another 6 months
+    time, finishing on January 1st 2010.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Computational Results: New Pseudocubes}
+
+\begin{block}{New Pseudocubes}
+\begin{tabular}{|ccc|crc|}
+\hline
+&$p$ &&& $\psc$& \\ \hline\hline
+&499&&   &       601 25695 21674 16551 89317& \\
+&523,541&&&     1166 14853 91487 02789 15947& \\
+&547&    &&    41391 50561 50994 78852 27899& \\
+&571,577&&&  1 62485 73199 87995 69143 39717& \\
+&601,607&&&  2 41913 74719 36148 42758 90677& \\
+&613    &&& 67 44415 80981 24912 90374 06633& \\
+&619&&& $> 10^{27}$& \\
+\hline
+\end{tabular}
+\end{block}
+\begin{itemize}
+  \item This took 6 months of wall time in 2009.
+  \item $L_{499,3} > 1.45152 \times 10^{22}$
+    was previously found by Wooding \&\ Williams, 2006.
+\end{itemize}
+\end{frame}
+
+\section{Distribution of Pseudo-powers}
+\begin{frame}
+\frametitle{Conjectured Growth Rates}
+\begin{itemize}
+\item Let $p_i$ denote the $i$th prime, and 
+\item Let $q_i$ denote the $i$th prime such that $q_i \equiv 1 \pmod 3$.
+\end{itemize}
+Using reasonable heuristics, 
+  it is conjectured that there exist constants
+  $c_2, c_3>0$ such that
+\begin{eqnarray*}
+\pssn& \approx& c_2 2^n \log p_n, \\
+\pscn& \approx& c_3 3^n (\log q_n)^2.
+\end{eqnarray*}
+(Lukes, Patterson, Williams 1996) \\
+(Berrizbeitia, M\"uller, Williams 2004)
+
+\end{frame}
+\begin{frame}
+\frametitle{Conjectured Growth Rates}
+
+Let us define
+\begin{eqnarray*}
+  c_2(n) &:=& \frac{\pssn}{ 2^n \log p_n}, \\
+  c_3(n) &:=& \frac{\pscn}{  3^n (\log q_n)^2}.
+\end{eqnarray*}
+We find that
+\begin{itemize}
+  \item \alert{$5 < c_2(n) < 162$} for $n\le 74$ %\\
+   (averaging around $45$), and
+  \item \alert{$0.05 < c_3(n) < 6.5$} for $10\le n \le 53$ %\\
+   (averaging around $1.22$).
+\end{itemize}
+Note that 
+  $$L_{p_n,2}=L_{p_{n+1},2}=\cdots =L_{p_{n+k},2}$$
+for $k\ge1$ can occur.
+(See proceedings page 334.)
+\end{frame}
+
+\section{Algorithm Outline}
+\begin{frame}
+\frametitle{Algorithm Outline}
+
+\begin{itemize}
+  \item Doubly-Focused Enumeration
+  \item Parallelized by target interval
+  \item Space-saving Wheel Datastructure
+\end{itemize}
+We'll focus on pseudosquares for the remainder of the talk.
+
+\end{frame}
+
+\subsection{Doubly-Focused Enumeration}
+\begin{frame}
+\frametitle{Doubly-Focused Enumeration}
+%\uncover<2->{
+\begin{center}
+\includegraphics[scale=0.75]{focus.jpg}
+\end{center}
+%}
+\end{frame}
+\begin{frame}
+\frametitle{Doubly-Focused Enumeration (Bernstein 2004)}
+
+Every integer $x$, with $0\le x\le H$,
+can be written in the form
+$$ x=t_pM_n - t_nM_p $$
+where
+\begin{itemize}
+  \item $\gcd(M_p,M_n)=1$,
+  \item $0\le t_p \le \frac{\displaystyle H+M_nM_p}{\displaystyle M_n}$,
+  \item and $0\le t_n < M_n$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Doubly-Focused Enumeration}
+We used
+\begin{eqnarray*}
+  M_p&=&  7\cdot 11\cdot 13\cdot 17\cdot 19\cdot 23\cdot 29\cdot 31
+          \cdot 37\cdot 41\cdot 43\cdot 53\cdot 89 \\
+    &=&2057\, 04617\, 33829\, 17717 \qquad \mbox{and} \\
+  M_n&=&  8\cdot 3\cdot 5\cdot 47\cdot 59\cdot 61\cdot 67\cdot 71\cdot 73
+           \cdot 79\cdot 83\cdot 97 \\
+    &=&4483\, 25952\, 77215\, 26840.
+\end{eqnarray*}
+
+\end{frame}
+
+\subsection{Parallelization}
+\begin{frame}
+\frametitle{Parallelization}
+
+We parallelized over $t_p$ intervals:
+\begin{itemize}
+  \item Each processor was assigned an interval $[a,b]$,
+  \item Find all $t_p$ values, $a\le t_p \le b$ and sort them.
+  \item Compute a range of $t_n$ values to correspond.
+  \item Generate the $t_n$ values (out of order).
+  \item Compute an $x$ value (implicitly at first)
+     using binary search on the $t_p$ list, and sieve/test it.
+\end{itemize}
+\end{frame}
+
+\subsection{Wheel Datastructure}
+
+\begin{frame}
+\frametitle{Wheel Datastructure}
+%\uncover<2->{
+\begin{center}
+\includegraphics[scale=0.2]{wheel.jpg}
+\end{center}
+%}
+\end{frame}
+
+\begin{frame}
+\frametitle{Wheel Datastructure Example}
+
+We will generate squares modulo $24\cdot5\cdot7 = 840$. \\
+Note that all must be $1\bmod 24$.
+
+\begin{block}{Table for $5$ (modulus $24 \equiv 4\bmod 5$)}
+\begin{tabular}{r|ccccc}
+       & 0 & 1 & 2 & 3 & 4 \\ \hline
+square & 0 & 1 & 0 & 0 & 1 \\
+jump   & 24 & 48 & 24 & 48 & 72
+\end{tabular}
+\end{block}
+\begin{block}{Table for $7$ (modulus $120=24\cdot5 \equiv 1\bmod 7$)}
+\begin{tabular}{r|ccccccc}
+       & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+square & 0 & 1 & 1 & 0 & 1 & 0 & 0 \\
+jump   & 120 & 120 & 240 & 120 & 480 & 360 & 240
+\end{tabular}
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{Example continued}
+\begin{block}{Generating Squares}
+\begin{tabular}{c|c|ccc|c}
+24 & 5 & 7 \\ \hline
+1 & 1 & 1& 121 & 361 & (841) \\
+  & 49 & 169 & 289 & 529 & (1009) \\ \hline
+  & (121)
+\end{tabular}
+\end{block}
+
+\smallskip
+
+We get the list 
+  $$1, 121, 361, 169, 289, 529$$
+of squares modulo $24\cdot5\cdot7=840$.
+\end{frame}
+
+\section{Future Work \&\ Acknowledgements}
+
+\begin{frame}
+\frametitle{Future Work}
+
+\uncover<2->{
+\begin{center}
+\includegraphics[scale=0.5]{nvidia_s870_1.jpg}
+\end{center}
+\alert{GPUs!!}
+}
+
+\end{frame}
+
+%\section{Acknowledgments}
+\begin{frame}
+\frametitle{Thank You}
+  \begin{itemize}
+   \item For your attention
+   \item To the organizers
+   \item To the Holcomb Awards Committee for \$\$
+   \item To Frank Levinson for the supercomputer
+  \end{itemize}
+\end{frame}
+
+
+\end{document}

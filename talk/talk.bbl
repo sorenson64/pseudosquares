@@ -1,0 +1,9 @@
+\begin{thebibliography}{1}
+
+\bibitem{SS77}
+R.~Solovay and V.~Strassen.
+\newblock A fast {Monte Carlo} test for primality.
+\newblock {\em SIAM Journal on Computing}, 6:84--85, 1977.
+\newblock Erratum in vol. 7, p. 118, 1978.
+
+\end{thebibliography}
