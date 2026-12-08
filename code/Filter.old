@@ -1,0 +1,309 @@
+#ifndef _FILTER
+#define _FILTER
+
+#include <iostream>
+#include <iomanip>
+#include "bigint.h"
+#include "gcd.h"
+#include "Bitvector.h"
+
+inline bigint min(bigint x, bigint y)
+  { return x<y ? x : y; }
+
+class Filter
+{
+  long modulus;
+  long numsq;
+  bigint k;
+  bigint here;
+  long herem;
+//  char *issq;
+  BitvectorP issq; // packs the bit vector
+  int *gaps;
+  bigint *jumps;
+  long *jumpsm;
+
+  long linkm;
+  long *linkjump;
+
+  bigint *sjump; // s table jump entries
+  long *spos; // pointer from jumps/issq table to s tables
+
+public:
+
+  static long long count_issquare;
+  static long long count_jump;
+  static long long count_reset;
+  static long long count_next;
+  static long long count_linkreset;
+  static long long count_linknext;
+  static long long count_issquarel;
+
+  static void resetcounters()
+  {
+    count_issquare=0;
+    count_jump=0;
+    count_reset=0;
+    count_next=0;
+    count_linkreset=0;
+    count_linknext=0;
+    count_issquarel=0;
+  }
+
+  static void printcounters(ostream & os)
+  {
+    const int width=25;
+    os << "count_issquare=\t";
+    os << setw(width) << count_issquare << endl;
+    os << "count_jump=\t";
+    os << setw(width) << count_jump << endl;
+    os << "count_reset=\t";
+    os << setw(width) << count_reset << endl;
+    os << "count_next=\t";
+    os << setw(width) << count_next << endl;
+    os << "count_linkreset=\t";
+    os << setw(width) << count_linkreset << endl;
+    os << "count_linknext=\t";
+    os << setw(width) << count_linknext << endl;
+    os << "count_issquarel=\t";
+    os << setw(width) << count_issquarel << endl;
+  }
+
+  Filter(long m, int print=0)
+  {
+    numsq=0;
+    k=1;
+    modulus=m;
+    linkm=1; linkjump=NULL;
+    if(print) cout << "Filter: modulus="<<m << endl;
+
+    //issq = new char[m];
+    issq.setsize(m);
+    //gaps = new int[m];
+    gaps = NULL;
+    jumps = NULL;
+    jumpsm = NULL;
+
+    sjump=NULL;
+    spos=NULL;
+
+    if(print) cout << "Finding squares...\n";
+    dosquares();
+    //if(print) cout << "Computing gaps...\n";
+    //dogaps();
+  }
+
+  void tests(ostream & os)
+  {
+    for(int i=0; i<numsq; i++)
+      os << sjump[i] << " ";
+    os << endl;
+    int i=1;
+    for(int cnt=0; cnt<numsq; cnt++)
+    {
+      os << jumps[i] << " ";
+      i=jumpsm[i];
+    }
+    os << endl;
+  }
+
+  inline int issquarel(long x)
+    { count_issquarel++; return issq[(x)]; }
+  inline int issquare(bigint x)
+    { count_issquare++; 
+      return (x<modulus)? issq[(int)x] : issq[(int)(x%modulus)]; }
+  ~Filter() 
+    { if(gaps!=NULL) delete [] gaps; 
+      if(spos!=NULL) delete [] spos;
+      if(sjump!=NULL) delete [] sjump;
+      if(linkjump!=NULL) delete [] linkjump;
+      if(jumps!=NULL) { delete [] jumps; delete [] jumpsm; }}
+
+  void dosquares()
+  {
+    int i;
+    issq.clearall();
+    //for(i=0; i<modulus; i++) issq[i]=0;
+    for(i=1; i<modulus; i++)
+        issq.set(((long long)i*i)%modulus);
+        //issq[((long long)i*i)%modulus]=1;
+    for(i=0; i<modulus; i++)
+    {
+      if(gcd(i,modulus)>1) issq.clear(i); //issq[i]=0;
+      if(issq[i]) numsq++;
+    }
+  }
+
+  void dogaps()
+  {
+    int i,g;
+    if(gaps!=NULL) delete [] gaps;
+    gaps = new int[modulus];
+    // assumes issq[1]==1
+    gaps[0]=1;
+    g=1;
+    for(i=modulus-1; i>=1; i--)
+    {
+      g++;
+      gaps[i]=g;
+      if(issq[i]) g=0;
+    }
+  }
+
+  void dojumps(bigint kin)
+  {
+
+  // This new algorithm for jumps() is almost linear in the modulus...
+    if(kin<0) { cout << "Error: k<0.\n"; exit(1); }
+    k=kin;
+
+    if(jumps !=NULL) delete [] jumps;
+    if(jumpsm !=NULL) delete [] jumpsm;
+    jumps = new bigint[modulus];
+    jumpsm = new long[modulus];
+
+    if(gcd((long)(k%modulus),modulus)>1)
+      { cout << "Error: gcd(k,m)>1.\n"; exit(1); }
+    if(k*modulus<0) { cout << "Error: k*modulus<0.\n"; exit(1); }
+
+    bigint *temp = new bigint[modulus];
+    long *tempm = new long[modulus];
+
+    for(int i=0; i<modulus; i++)
+      { temp[i]=i*k; tempm[i]=temp[i]%modulus; }
+
+    for(int j=0; j<modulus; j++)
+    {
+      for(int i=1; i<modulus; i++)
+        if(issq[(j+tempm[i])%modulus])
+        {
+          jumps[j]=temp[i];
+          break;
+        }
+    }
+    delete [] temp;
+    delete [] tempm;
+    for(int j=0; j<modulus; j++)
+      jumpsm[j]=(j+jumps[j])%modulus;
+  }
+
+  void dostbl()
+  {
+    spos = new long[modulus];
+    sjump = new bigint[numsq];
+
+    // 1 is always square - start here.
+    sjump[0]=jumps[1];
+    int j=1;
+    spos[1]=0;
+    // compute the sjump table
+    for(int i=1; i<numsq; i++)
+    {
+      j=jumpsm[j]; spos[j]=i; sjump[i]=jumps[j];
+    }
+    // fill out spos for nonsquares
+    for(int i=0; i<modulus; i++)
+      if(!issq[i]) spos[i]=spos[jumpsm[i]];
+
+  }
+
+
+  inline long m() { return modulus; }
+  inline bigint size() { return k*modulus; }
+  inline long count() { return numsq; }
+
+  inline bigint jump(bigint x) 
+    { count_jump++; return jumps[(int)(x%modulus)]; }
+
+  inline bigint reset(bigint start) // returns first one!
+  {
+    count_reset++;
+    if(issq[(int)(start%modulus)]) here=start;
+    else here=start+jump(start);
+    herem = here%modulus;
+    return here;
+  }
+  inline bigint next()
+  {
+    count_next++;
+    here+=jumps[herem];
+    herem=jumpsm[herem];
+    return here;
+  }
+
+  void buildlink(long linkmod)
+  {
+    linkm=linkmod;
+    if(linkjump!=NULL) delete [] linkjump;
+    linkjump = new long[modulus];
+    for(int i=0; i<modulus; i++) linkjump[i]=jumps[i]%linkm;
+  }
+
+  long linkhere;
+
+  inline bigint linkreset(bigint start)
+  {
+    count_linkreset++;
+    if(issq[(int)(start%modulus)]) here=start;
+    else here=start+jump(start);
+    herem = here%modulus;
+    linkhere = here%linkm;
+    return here;
+  }
+  inline long getlink() { return linkhere; }
+  inline bigint linknext()
+  {
+    count_linknext++;
+    here+=jumps[herem];
+    linkhere = linkhere + linkjump[herem];
+    if(linkhere>linkm) linkhere-=linkm;
+    herem=jumpsm[herem];
+    return here;
+  }
+
+  double getratio() { return ((double) count()) / m() ; }
+  
+
+  void print(ostream & o)
+  {
+    o << modulus << ": count=" << count() << " size=" << size()
+      << " ratio=" << ((double) count()) / m() << endl;
+//return;
+    if(modulus>100) return;
+    if(k==1) return;
+    int i;
+    for(i=0; i<modulus; i++)
+      if(issq[i]) o << i << " ";
+    o << endl;
+    o << issq << endl;
+
+    if(spos!=NULL)
+    {
+      for(i=0; i<modulus; i++)
+        o << spos[i] << " ";
+      o << endl;
+    }
+
+    if(gaps!=NULL)
+    {
+    for(i=0; i<modulus; i++)
+      o <<(int)gaps[i] << " ";
+    o << endl;
+    }
+
+    if(k==1) return;
+    for(i=0; i<modulus; i++)
+      o <<jumps[i] << " ";
+    o << endl;
+  }
+};
+
+long long Filter::count_issquare=0;
+long long Filter::count_jump=0;
+long long Filter::count_reset=0;
+long long Filter::count_next=0;
+long long Filter::count_linkreset=0;
+long long Filter::count_linknext=0;
+long long Filter::count_issquarel=0;
+
+#endif

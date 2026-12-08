@@ -1,0 +1,47 @@
+Bound = 1.2e+16
+Primes limit = 192
+Optimizing sieve...
+  Using sieve prime filter limit of 41
+A list:
+5: count=2 size=120 ratio=0.4
+7: count=3 size=840 ratio=0.428571
+11: count=5 size=9240 ratio=0.454545
+13: count=6 size=120120 ratio=0.461538
+17: count=8 size=2042040 ratio=0.470588
+19: count=9 size=38798760 ratio=0.473684
+23: count=11 size=892371480 ratio=0.478261
+29: count=14 size=25878772920 ratio=0.482759
+31: count=15 size=802241960520 ratio=0.483871
+37: count=18 size=29682952539240 ratio=0.486486
+41: count=20 size=1217001054108840 ratio=0.487805
+B list:
+107113: count=12558 size=107113 ratio=0.117241
+3599: count=870 size=3599 ratio=0.241734
+4757: count=1155 size=4757 ratio=0.2428
+5767: count=1404 size=5767 ratio=0.243454
+7387: count=1804 size=7387 ratio=0.244213
+97: count=48 size=97 ratio=0.494845
+101: count=50 size=101 ratio=0.49505
+103: count=51 size=103 ratio=0.495146
+107: count=53 size=107 ratio=0.495327
+109: count=54 size=109 ratio=0.495413
+113: count=56 size=113 ratio=0.495575
+127: count=63 size=127 ratio=0.496063
+131: count=65 size=131 ratio=0.496183
+137: count=68 size=137 ratio=0.49635
+139: count=69 size=139 ratio=0.496403
+149: count=74 size=149 ratio=0.496644
+151: count=75 size=151 ratio=0.496689
+157: count=78 size=157 ratio=0.496815
+163: count=81 size=163 ratio=0.496933
+167: count=83 size=167 ratio=0.497006
+173: count=86 size=173 ratio=0.49711
+179: count=89 size=179 ratio=0.497207
+181: count=90 size=181 ratio=0.497238
+191: count=95 size=191 ratio=0.497382
+Estimate: 1.0627e+11
+  that is 613.558 minutes
+       or 10.226 hours
+       or 0.426082 days
+Expected yield: 71.9629
+Actual: 106269791996

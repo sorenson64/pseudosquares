@@ -1,0 +1,69 @@
+
+
+
+  bigint *sjump; // s table jump entries
+  long *spos; // pointer from jumps/issq table to s tables
+
+  static long long count_snext;
+  static long long count_sreset;
+
+
+    sjump=NULL;
+    spos=NULL;
+
+
+  void tests(ostream & os)
+  {
+    for(int i=0; i<numsq; i++)
+      os << sjump[i] << " ";
+    os << endl;
+    int i=1;
+    for(int cnt=0; cnt<numsq; cnt++)
+    {
+      os << jumps[i] << " ";
+      i=jumpsm[i];
+    }
+    os << endl;
+  }
+
+  ~Filter() 
+      if(sjump!=NULL) delete [] sjump;
+      if(spos!=NULL) delete [] spos;
+
+
+
+
+  void dostbl()
+  {
+    spos = new long[modulus];
+    sjump = new bigint[numsq];
+
+    // 1 is always square - start here.
+    sjump[0]=jumps[1];
+    int j=1;
+    spos[1]=0;
+    // compute the sjump table
+    for(int i=1; i<numsq; i++)
+    {
+      j=jumpsm[j]; spos[j]=i; sjump[i]=jumps[j];
+    }
+    // fill out spos for nonsquares
+    for(int i=0; i<modulus; i++)
+      if(!issq[i]) spos[i]=spos[jumpsm[i]];
+
+  }
+
+
+
+    if(spos!=NULL)
+    {
+      for(i=0; i<modulus; i++)
+        o << spos[i] << " ";
+      o << endl;
+    }
+
+
+long long Filter::count_sjump=0;
+long long Filter::count_sreset=0;
+long long Filter::count_snext=0;
+

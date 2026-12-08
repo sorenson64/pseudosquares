@@ -1,0 +1,5 @@
+#!/bin/csh
+onintr -
+time > g.out
+./a.out >> g.out 
+time >> g.out
