@@ -1,0 +1,120 @@
+  struct pssentry { long prime; mpz_t ps; };
+  const int pslen=75;
+  pssentry *pss;
+
+  pss = new pssentry[pslen];
+
+  int i=2;
+    pss[i].prime=3;     mpz_init_set_ui(pss[i].ps,       73);
+    pss[++i].prime=5;   mpz_init_set_ui(pss[i].ps,      241);
+    pss[++i].prime=7;   mpz_init_set_ui(pss[i].ps,     1009);
+    pss[++i].prime=11;  mpz_init_set_ui(pss[i].ps,     2641);
+    pss[++i].prime=13;  mpz_init_set_ui(pss[i].ps,     8089);
+    pss[++i].prime=17;  mpz_init_set_ui(pss[i].ps,    18001);
+    pss[++i].prime=19;  mpz_init_set_ui(pss[i].ps,    53881);
+    pss[++i].prime=23;  mpz_init_set_ui(pss[i].ps,    87481);
+    pss[++i].prime=29;  mpz_init_set_ui(pss[i].ps,   117049);
+
+    pss[++i].prime=31;  mpz_init_set_ui(pss[i].ps,   515761);
+    pss[++i].prime=37;  mpz_init_set_ui(pss[i].ps,  1083289);
+    pss[++i].prime=41;  mpz_init_set_ui(pss[i].ps,  3206641);
+    pss[++i].prime=43;  mpz_init_set_ui(pss[i].ps,  3818929);
+    pss[++i].prime=47;  mpz_init_set_ui(pss[i].ps,  9257329);
+    pss[++i].prime=53;  mpz_init_set_ui(pss[i].ps, 22000801);
+    pss[++i].prime=59;  mpz_init_set_ui(pss[i].ps, 48473881);
+    pss[++i].prime=61;  mpz_init_set_ui(pss[i].ps, 48473881);
+    pss[++i].prime=67;  mpz_init_set_ui(pss[i].ps,175244281);
+    pss[++i].prime=71;  mpz_init_set_ui(pss[i].ps,427733329);
+
+    pss[++i].prime=73;  mpz_init_set_ui(pss[i].ps,427733329);
+    pss[++i].prime=79;  mpz_init_set_ui(pss[i].ps,898716289);
+    pss[++i].prime=83;  mpz_init_set_str(pss[i].ps,  "2 805 544 681",10);
+    pss[++i].prime=89;  mpz_init_set_str(pss[i].ps,  "2 805 544 681",10);
+    pss[++i].prime=97;  mpz_init_set_str(pss[i].ps,  "2 805 544 681",10);
+    pss[++i].prime=101; mpz_init_set_str(pss[i].ps, "10 310 263 441",10);
+    pss[++i].prime=103; mpz_init_set_str(pss[i].ps, "23 616 331 489",10);
+    pss[++i].prime=107; mpz_init_set_str(pss[i].ps, "85 157 610 409",10);
+    pss[++i].prime=109; mpz_init_set_str(pss[i].ps, "85 157 610 409",10);
+    pss[++i].prime=113; mpz_init_set_str(pss[i].ps,"196 265 095 009",10);
+
+    pss[++i].prime=127; mpz_init_set_str(pss[i].ps,"196 265 095 009",10);
+    pss[++i].prime=131; mpz_init_set_str(pss[i].ps, "2 871 842 842 801",10);
+    pss[++i].prime=137; mpz_init_set_str(pss[i].ps, "2 871 842 842 801",10);
+    pss[++i].prime=139; mpz_init_set_str(pss[i].ps, "2 871 842 842 801",10);
+    pss[++i].prime=149; mpz_init_set_str(pss[i].ps,"26 250 887 023 729",10);
+    pss[++i].prime=151; mpz_init_set_str(pss[i].ps,"26 250 887 023 729",10);
+    pss[++i].prime=157; mpz_init_set_str(pss[i].ps,"112 434 732 901 969",10);
+    pss[++i].prime=163; mpz_init_set_str(pss[i].ps,"112 434 732 901 969",10);
+    pss[++i].prime=167; mpz_init_set_str(pss[i].ps,"112 434 732 901 969",10);
+    pss[++i].prime=173; mpz_init_set_str(pss[i].ps,"178 936 222 537 081",10);
+
+    pss[++i].prime=179; mpz_init_set_str(pss[i].ps,"178 936 222 537 081",10);
+    pss[++i].prime=181; mpz_init_set_str(pss[i].ps,"696 161 110 209 049",10);
+    pss[++i].prime=191; mpz_init_set_str(pss[i].ps,"696 161 110 209 049",10);
+    pss[++i].prime=193; 
+      mpz_init_set_str(pss[i].ps, "2 854 909 648 103 881",10);
+    pss[++i].prime=197; 
+      mpz_init_set_str(pss[i].ps, "6 450 045 516 630 769",10);
+    pss[++i].prime=199; 
+      mpz_init_set_str(pss[i].ps, "6 450 045 516 630 769",10);
+    pss[++i].prime=211; 
+      mpz_init_set_str(pss[i].ps,"11 641 399 247 947 921",10);
+    pss[++i].prime=223; 
+      mpz_init_set_str(pss[i].ps,"11 641 399 247 947 921",10);
+    pss[++i].prime=227; 
+      mpz_init_set_str(pss[i].ps,"190 621 428 905 186 449",10);
+    pss[++i].prime=229; 
+      mpz_init_set_str(pss[i].ps,"196 640 148 121 928 601",10);
+
+    pss[++i].prime=233; 
+      mpz_init_set_str(pss[i].ps,        "712 624 335 095 093 521",10);
+    pss[++i].prime=239; 
+      mpz_init_set_str(pss[i].ps,      "1 773 855 791 877 850 321",10);
+    pss[++i].prime=241; 
+      mpz_init_set_str(pss[i].ps,      "2 327 687 064 124 474 441",10);
+    pss[++i].prime=251; 
+      mpz_init_set_str(pss[i].ps,      "6 384 991 873 059 836 689",10);
+    pss[++i].prime=257; 
+      mpz_init_set_str(pss[i].ps,      "8 019 204 661 305 419 761",10);
+    pss[++i].prime=263; 
+      mpz_init_set_str(pss[i].ps,     "10 198 100 582 046 287 689",10);
+    pss[++i].prime=269; 
+      mpz_init_set_str(pss[i].ps,     "10 198 100 582 046 287 689",10);
+    pss[++i].prime=271; 
+      mpz_init_set_str(pss[i].ps,     "10 198 100 582 046 287 689",10);
+    pss[++i].prime=277; 
+      mpz_init_set_str(pss[i].ps,     "69 848 288 320 900 186 969",10);
+   pss[++i].prime=281; 
+      mpz_init_set_str(pss[i].ps,    "208 936 365 799 044 975 961",10);
+
+    pss[++i].prime=283; 
+      mpz_init_set_str(pss[i].ps,    "533 552 663 339 828 203 681",10);
+    pss[++i].prime=293; 
+      mpz_init_set_str(pss[i].ps,    "936 664 079 266 714 697 089",10);
+    pss[++i].prime=307; 
+      mpz_init_set_str(pss[i].ps,    "936 664 079 266 714 697 089",10);
+    pss[++i].prime=311; 
+      mpz_init_set_str(pss[i].ps,  "2 142 202 860 370 269 916 129",10);
+    pss[++i].prime=313; 
+      mpz_init_set_str(pss[i].ps,  "2 142 202 860 370 269 916 129",10);
+    pss[++i].prime=317; 
+      mpz_init_set_str(pss[i].ps,  "2 142 202 860 370 269 916 129",10);
+    pss[++i].prime=331; 
+      mpz_init_set_str(pss[i].ps, "13 649 154 491 558 298 803 281",10);
+    pss[++i].prime=337; 
+      mpz_init_set_str(pss[i].ps, "34 594 858 801 670 127 778 801",10);
+    pss[++i].prime=347; 
+      mpz_init_set_str(pss[i].ps, "99 492 945 930 479 213 334 049",10);
+    pss[++i].prime=349; 
+      mpz_init_set_str(pss[i].ps, "99 492 945 930 479 213 334 049",10);
+
+    pss[++i].prime=353; 
+      mpz_init_set_str(pss[i].ps,"295 363 187 400 900 310 880 401",10);
+    pss[++i].prime=359; 
+      mpz_init_set_str(pss[i].ps,"295 363 187 400 900 310 880 401",10);
+
+    pss[++i].prime=367; 
+      mpz_init_set_str(pss[i].ps,"36553 34429 47705 74600 46489",10);
+    pss[++i].prime=373; 
+      mpz_init_set_str(pss[i].ps,"42350 25223 08059 75035 19329",10);
+
